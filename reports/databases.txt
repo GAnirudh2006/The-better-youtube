@@ -1,0 +1,5 @@
+Local isolated integration test. No connection to pre-existing application data.
+MySQL 8.4.9
+MongoDB 9.0.9 549 documents
+Neo4j 5.26.0 8784 BY_RELATED edges
+See reports/polyglot.txt and tests/test_app.py for checks. The temporary test services were stopped.

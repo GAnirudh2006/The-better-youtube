@@ -1,165 +1,286 @@
-from flask import Flask, render_template
-import config
-from mongodb import MongoDB, generate_embedding
-import numpy as np
-import re
-import unicodedata
-from flask import request,redirect,session
-from mysql import verify_user,create_user, clicked
-from neo import User, get_ordered_related_videos
-
-embedding_url = "https://api-inference.huggingface.co/pipeline/feature-extraction/sentence-transformers/all-MiniLM-L6-v2"
-
-app = Flask(__name__)
-app.secret_key = config.flask_secret_key
-mongo = MongoDB()
-db = mongo.db
-VIDEO_RESULT_LIMIT = 30
+import os, secrets, re, hmac
+from urllib.parse import urlencode
+from flask import (
+    Flask,
+    render_template,
+    session,
+    request,
+    redirect,
+    url_for,
+    flash,
+    abort,
+    jsonify,
+)
+from storage import Store, Layer
+from engine import CACHE, words
 
 
-def get_top_k(scores: np.ndarray, k: int) -> np.ndarray:
-    idx = np.argpartition(scores, -k)[-k:]
-    return idx[np.argsort(scores[idx])][::-1]
+def create_app(store=None, layer=None):
+    app = Flask(__name__)
+    db = store or Store()
+    layer = layer or Layer(db.full)
+    idx = layer.index
+    library = {x["id"]: x for x in idx.rows}
+    channels = sorted({v["channel"] for v in idx.rows}, key=str.casefold)
+    secret = os.getenv("FLASK_SECRET_KEY")
+    if not secret:
+        f = CACHE / "session.key"
+        if not f.exists():
+            with f.open("xb") as out:
+                out.write(secrets.token_bytes(32))
+        secret = f.read_bytes()
+    app.config.update(
+        SECRET_KEY=secret,
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax",
+        SESSION_COOKIE_SECURE=os.getenv("HTTPS_ONLY") == "1",
+        MAX_CONTENT_LENGTH=16384,
+    )
 
+    @app.before_request
+    def protect():
+        if request.method == "POST":
+            token = request.form.get("csrf", "")
+            if (
+                not token.isascii()
+                or not hmac.compare_digest(token, session.get("csrf", "missing"))
+                or "csrf" not in session
+            ):
+                abort(400)
+        session.setdefault("csrf", secrets.token_hex(24))
 
-def _search_terms(text: str) -> set[str]:
-    normalized = unicodedata.normalize("NFKD", text.casefold())
-    without_accents = "".join(char for char in normalized if not unicodedata.combining(char))
-    return set(re.findall(r"\w+", without_accents))
-
-
-def _matches_term(query_term: str, content_terms: set[str]) -> bool:
-    return any(term.startswith(query_term) for term in content_terms)
-
-
-def rank(videos: list[dict], query: str, k: int) -> list[dict]:
-    query_terms = _search_terms(query)
-    if not query_terms or k <= 0:
-        return []
-
-    scored_videos = []
-    for video in videos:
-        snippet = video.get("videoInfo", {}).get("snippet", {})
-        title_terms = _search_terms(snippet.get("title", ""))
-        description_terms = _search_terms(snippet.get("description", ""))
-        tags = snippet.get("tags", [])
-        tag_terms = _search_terms(" ".join(tag for tag in tags if isinstance(tag, str)))
-        score = (
-            4 * sum(_matches_term(term, title_terms) for term in query_terms)
-            + 2 * sum(_matches_term(term, tag_terms) for term in query_terms)
-            + sum(_matches_term(term, description_terms) for term in query_terms)
+    @app.after_request
+    def headers(response):
+        response.headers.update(
+            {
+                "X-Content-Type-Options": "nosniff",
+                "X-Frame-Options": "DENY",
+                "Referrer-Policy": "strict-origin-when-cross-origin",
+                "Content-Security-Policy": "default-src 'self'; img-src 'self' https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'",
+            }
         )
-        if score:
-            scored_videos.append((score, video))
+        if request.endpoint != "static":
+            response.headers["Cache-Control"] = "no-store"
+        return response
 
-    scored_videos.sort(key=lambda result: result[0], reverse=True)
-    return [video for _, video in scored_videos[:k]]
+    @app.template_filter("compact")
+    def compact(n):
+        return (
+            f"{n / 1e6:.1f}M"
+            if n >= 1e6
+            else f"{n / 1000:.1f}K"
+            if n >= 1000
+            else str(n)
+        )
 
-def rank_with_(embeddings, query: str, k: int, hf_token: str) -> list[str]:
-    if k > len(embeddings):
-        raise ValueError("k must be less than the number of videos")
-    video_ids = [curr_dict["_id"] for curr_dict in embeddings]
+    @app.context_processor
+    def context():
+        return dict(
+            total=len(library),
+            channels=channels,
+            username=session.get("user"),
+            csrf=session["csrf"],
+            backend="Polyglot" if db.full else "Local",
+        )
 
-    # Separate the embeddings and video IDs
-    video_ids, embeddings = zip(*[(video['_id'], video['title_embedding_hf']) for video in embeddings])
-    embeddings = [np.array(i).reshape(1, -1) for i in embeddings]
+    @app.route("/login", methods=["GET", "POST"])
+    @app.route("/register", methods=["GET", "POST"])
+    def account():
+        register = request.path == "/register"
+        if request.method == "POST":
+            user = request.form.get("username", "").strip().lower()
+            password = request.form.get("password", "")
+            if (
+                not re.fullmatch("[a-z0-9_]{3,32}", user)
+                or not 8 <= len(password) <= 128
+            ):
+                flash(
+                    "Use 3–32 letters, digits or underscores and an 8–128 character password."
+                )
+            elif (db.register if register else db.login)(user, password):
+                session.clear()
+                session["user"] = user
+                return redirect("/")
+            else:
+                flash(
+                    "Username already taken."
+                    if register
+                    else "Check your username and password."
+                )
+        return render_template("hub.html", page="account", register=register)
 
-    query_embedding = generate_embedding(query, hf_token)
-    embeddings = np.concatenate(embeddings, axis=0)
-    # print(embeddings.shape)
-    dots = np.dot(query_embedding, embeddings.T)
-    emb_norm = np.linalg.norm(embeddings, axis=1).reshape(1, -1)
-    query_norm = np.linalg.norm(query_embedding)
-    scores = np.divide(dots, (emb_norm * query_norm)).reshape(-1)
-    top_k_idx = get_top_k(scores, k)
-    list_ix=[video_ids[i] for i in top_k_idx]
-    query = {"_id": {"$in": list_ix}}
-    # Return the top k video IDs instead of the indices
-    return list(db.test.find(query))
+    @app.post("/logout")
+    def logout():
+        session.clear()
+        return redirect("/")
 
-@app.route('/')
-def default():
-    if 'username' in session:
-        videos = list(db.test.find().sort('_id', -1).limit(VIDEO_RESULT_LIMIT))
-        search_results = list(zip(videos, range(1, len(videos) + 1)))
-        return render_template('index.html', search_results=search_results, search_query='')
-    return render_template("login.html")
+    @app.post("/activity/<action>")
+    def update(action):
+        user = session.get("user")
+        if not user:
+            return redirect("/login")
+        vid = request.form.get("id")
+        if action not in ("clear", "saved", "liked", "open") or (
+            action != "clear" and vid not in library
+        ):
+            abort(400)
+        db.update(user, vid, action)
+        if action == "clear":
+            return redirect("/library/history")
+        if action == "open":
+            return "", 204
+        return redirect(url_for("video", video_id=vid))
 
-@app.route('/login', methods = ['POST', 'GET'])
-def login():
-    user = ""
-    trending = []
-    subscriptions = []
-    recommended = []
-    if request.method == 'POST':
-        username = request.form['username']
-        password = request.form['password']
-        valid = verify_user(username,password)
-        if valid != 1:
-             return redirect("/")
+    def params():
+        q = request.values.get("q", request.values.get("search_query", "")).strip()
+        mode = request.values.get("mode", "hybrid")
+        channel = request.values.get("channel", "")
+        sort = request.values.get("sort", "relevance")
+        if (
+            len(q) > 160
+            or mode not in ("hybrid", "keyword", "semantic")
+            or sort not in ("relevance", "views", "published")
+            or (channel and channel not in channels)
+        ):
+            abort(400)
+        return q, mode, channel, sort
+
+    @app.get("/api/search")
+    def api():
+        q, m, c, s = params()
+        k = request.args.get("k", 10, type=int)
+        if not 1 <= k <= 60 or not words(q):
+            abort(400)
+        return jsonify(mode=m, results=idx.search(q, m, c, s, k))
+
+    @app.get("/health")
+    def health():
+        return jsonify(
+            videos=len(library),
+            dimensions=idx.vec.shape[1],
+            backend="polyglot" if db.full else "local",
+            version=idx.version,
+        )
+
+    @app.get("/")
+    @app.route("/search", methods=["GET", "POST"])
+    @app.get("/library/<section>")
+    def home(section=None):
+        q, m, c, s = params()
+        page = "home"
+        heading = "Discover"
+        history = db.history(session.get("user"))
+        if section:
+            if section not in ("saved", "liked", "history", "personal"):
+                abort(404)
+            if "user" not in session:
+                return redirect("/login")
+            page = section
+            heading = dict(
+                saved="Watch later",
+                liked="Liked videos",
+                history="Recently opened",
+                personal="For you",
+            )[section]
+            if section == "personal":
+                rows = idx.recommend(history, k=60) if history else []
+            else:
+                rows = [
+                    library[h["video"]]
+                    for h in history
+                    if h["video"] in library
+                    and h["clicks" if section == "history" else section]
+                ]
+        elif request.path == "/search":
+            page = "search"
+            heading = "Search results" if not q else f"“{q}”"
+            if q:
+                rows = idx.search(q, m, c, s)
+            elif c:
+                rows = sorted(
+                    [r for r in idx.rows if r["channel"] == c],
+                    key=lambda r: r["published" if s == "published" else "views"],
+                    reverse=True,
+                )
+            else:
+                rows = []
         else:
-            session['username'] = username
-            return redirect("/")
-    else:
-        return render_template('login.html', result = [])
+            groups = {}
+            for r in sorted(idx.rows, key=lambda r: -r["views"]):
+                groups.setdefault(r["channel"], []).append(r)
+            rows = [
+                g[i]
+                for i in range(max(map(len, groups.values())))
+                for g in groups.values()
+                if i < len(g)
+            ]
+        n = max(1, request.args.get("p", 1, type=int))
 
-@app.route('/register', methods = ['POST', 'GET'])
-def register():
-    if request.method == 'POST':
-        username = request.form['username']
-        password = request.form['password']
-        valid = create_user(username,password)
-        if valid == 0 or valid == 5:
-            return render_template('/index.html')
-        if valid == 10:
-            session['username'] = username
-            user= User(username)
-            user.register()
-            return redirect("/")
+        def link(p):
+            return (
+                url_for("home", section=section, p=p)
+                if section
+                else (
+                    "/?p=" + str(p)
+                    if page == "home"
+                    else "/search?"
+                    + urlencode(dict(q=q, mode=m, channel=c, sort=s, p=p))
+                )
+            )
 
-@app.route('/search', methods=['POST'])
-def search():
-    if request.method == 'POST':
-        search_query = request.form['search_query']
-
-        # Call your MongoDB search function
-        videos = list(db.test.find())
-        results = rank(videos, search_query, VIDEO_RESULT_LIMIT)
-        results=list(zip(results,range(1,len(results)+1)))
-        return render_template('index.html', search_results=results, search_query=search_query)
-
-
-@app.route('/video')
-def video_page():
-    # Fetch video details based on the video_id
-    # This is where you would retrieve information about the selected video
-    # For example, you might fetch details from a database or an API
-    video_id=request.args.get('video_id')
-    print(request.args.get('search_query'),request.args.get('rank'))
-    clicked(session['username'],video_id,request.args.get('search_query'),request.args.get('rank'))
-    video_details = get_video_details(video_id)
-    print(video_id)
-    similar_list = get_ordered_related_videos(session['username'],video_id)
-    query = {"videoInfo.id": {"$in": similar_list}}
-    similar_list = list(db.test.find(query))
-    similar_list=list(zip(similar_list,range(1,len(similar_list)+1)))
-
-    # Render the video page template with the video details
-    return render_template('index.html', video_details=video_details, search_results=similar_list)
-
-def get_video_details(video_id):
-    video_details = db.test.find_one({ "videoInfo.id": video_id })
-
-    if video_details:
-        # Increment the view count
-        db.test.update_one(
-            {"videoInfo.id": video_id},
-            {"$inc": {"videoInfo.statistics.viewCount": 1}}
+        return render_template(
+            "hub.html",
+            page=page,
+            heading=heading,
+            rows=rows[(n - 1) * 12 : n * 12],
+            q=q,
+            mode=m,
+            channel=c,
+            sort=s,
+            count=len(rows),
+            prev=link(n - 1) if n > 1 else None,
+            nxt=link(n + 1) if n * 12 < len(rows) else None,
+            n=n,
         )
 
-    return video_details
+    @app.get("/video")
+    def video():
+        vid = request.args.get("video_id")
+        if vid not in library:
+            abort(404)
+        history = db.history(session.get("user"))
+        state = next((r for r in history if r["video"] == vid), {})
+        items = idx.recommend(history, vid, layer.walk)
+        for i, r in enumerate(items):
+            common = set(t.lower() for t in r["tags"]) & set(
+                t.lower() for t in library[vid]["tags"]
+            )
+            reason = (
+                "Same channel"
+                if r["channel"] == library[vid]["channel"]
+                else (
+                    "Shared tag · " + sorted(common)[0][:35]
+                    if common
+                    else (
+                        "Similar title"
+                        if r["id"] in idx.edges[vid]
+                        else "Related through another video"
+                    )
+                )
+            )
+            items[i] = dict(r, reason=reason)
+        return render_template(
+            "hub.html", page="video", v=library[vid], state=state, rows=items
+        )
+
+    return app
 
 
+if __name__ == "__main__":
+    from waitress import serve
 
-if __name__=="__main__":
-    app.run(debug=True)
+    app = create_app()
+    host = os.getenv("BIND_HOST", "127.0.0.1")
+    port = int(os.getenv("PORT", "5055"))
+    print(f"Better YouTube listening at http://{host}:{port}", flush=True)
+    serve(app, host=host, port=port, threads=6)

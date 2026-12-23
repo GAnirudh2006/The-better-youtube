@@ -133,3 +133,10 @@ dmypy.json
 
 # Cython debug symbols
 cython_debug/
+.studio/
+.work/
+instance/
+*.zip
+*.log
+.env
+.pytest_cache/

@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ v.title if v else heading|default('Account') }} · Better YouTube</title>
+<link rel="stylesheet" href="/static/hub.css"><script defer src="/static/hub.js"></script></head>
+<body>
+{% macro icon(name) %}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="{{ {'search':'M17 17l5 5 M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0','home':'M3 10l9-8 9 8v11h-7v-7h-4v7H3z','personal':'M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z','saved':'M5 3h14v18l-7-4-7 4z','liked':'M12 21L3 12C-3 4 7-1 12 6 17-1 27 4 21 12z','history':'M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v6l4 2','arrow':'M5 12h14m-6-6 6 6-6 6'}[name] }}"/></svg>{% endmacro %}
+{% macro token() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+{% macro card(r) %}
+<a class="card" href="{{url_for('video',video_id=r.id)}}">
+<div class="thumb"><span>{{ r.channel }}</span><img loading="lazy" src="https://i.ytimg.com/vi/{{r.id}}/mqdefault.jpg" alt=""><b>▶</b></div>
+<div><h3>{{r.title}}</h3><div class="meta">{{r.channel}}</div><small>{{r.views|compact}} views{% if r.published %} · {{r.published[:4]}}{% endif %}{% if r.score is defined %} · Score {{'%.3f'|format(r.score)}}{% endif %}</small>{% if r.reason %}<div class="reason">{{r.reason}}</div>{% endif %}</div>
+</a>{% endmacro %}
+<header><a class="brand" href="/"><i>▶</i>Better<span>YouTube</span></a>
+<form class="search" method="get" action="/search">{{ icon('search') }}<input aria-label="Search videos" type="search" name="q" maxlength="160" required value="{{q|default('')}}" placeholder="Search videos…">
+<select name="mode" aria-label="Search method">{% for key,label in [('hybrid','Hybrid'),('semantic','Semantic'),('keyword','Keyword')] %}<option value="{{key}}" {{'selected' if mode==key}}>{{label}}</option>{% endfor %}</select>
+<button type="submit">Search</button></form>
+{% if username %}<form class="account" method="post" action="/logout">{{token()}}<strong>{{username}}</strong><button>Sign out</button></form>{% else %}<a class="sign" href="/login">Sign in {{icon('arrow')}}</a>{% endif %}</header>
+<div class="shell">
+<aside><nav>{% for key,label in [('home','Discover'),('personal','For you'),('saved','Watch later'),('liked','Liked videos'),('history','History')] %}<a class="{{'active' if page==key}}" href="{{'/' if key=='home' else '/library/'+key}}">{{icon(key)}}{{label}}</a>{% endfor %}</nav>
+<div class="index"><span class="dot"></span> {{backend}} index<p>{{total}} videos<br>{{channels|length}} channel names</p><details><summary>How it works</summary><p>Hybrid blends MiniLM title similarity with weighted keywords. Scores compare results within one mode. The catalogue is a snapshot of YouTube metadata.</p></details></div></aside>
+<main>
+{% if page=='account' %}
+<section class="auth"><h1>{{'Create account' if register else 'Welcome back'}}</h1><p>Keep a watchlist and get suggestions based on your activity.</p>
+{% for msg in get_flashed_messages() %}<p role="alert">{{msg}}</p>{% endfor %}
+<form method="post">{{token()}}<label>Username<input name="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_]+" autocomplete="username"></label>
+<label>Password<input name="password" type="password" autocomplete="{{'new-password' if register else 'current-password'}}" minlength="8" maxlength="128" required></label>
+<button class="primary">{{'Create account' if register else 'Sign in'}}</button></form>
+<a href="{{'/login' if register else '/register'}}">{{'Already registered? Sign in' if register else 'New here? Create account'}}</a></section>
+{% elif page=='video' %}
+<div class="watch"><article>
+<iframe title="{{v.title}}" allowfullscreen allow="encrypted-media; picture-in-picture; fullscreen" src="https://www.youtube-nocookie.com/embed/{{v.id}}"></iframe>
+<h1>{{v.title}}</h1><a class="creator" href="/search?channel={{v.channel|urlencode}}">{{v.channel}}</a> · {{v.views|compact}} views {{v.published}}
+<div class="actions">{% for action,label,done in [('saved','Watch later','Saved'),('liked','Like','Liked')] %}<form method="post" action="/activity/{{action}}">{{token()}}<input type="hidden" name="id" value="{{v.id}}"><button aria-pressed="{{'true' if state[action] else 'false'}}">{{icon(action)}}{{done if state[action] else label}}</button></form>{% endfor %}
+<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v={{v.id}}">Open on YouTube ↗</a></div>
+{% if username %}<form id="record" action="/activity/open" method="post">{{token()}}<input type="hidden" name="id" value="{{v.id}}"></form>{% else %}<p>Sign in to save videos and personalize your feed.</p>{% endif %}
+<details class="desc"><summary>Description</summary><p>{{v.description or 'No description provided.'}}</p></details>
+<div class="topics">{% for tag in v.tags[:8] if tag|length<=60 %}<a href="/search?q={{tag|urlencode}}">{{tag}}</a>{% endfor %}</div></article>
+<section><h2>Up next</h2><p>Related by title, tags and channel{% if username %}, adjusted for your activity{% endif %}.</p>{% for r in rows %}{{card(r)}}{% endfor %}</section></div>
+{% else %}
+{% if page=='home' and n==1 %}
+<div class="feature"><div><small>DISCOVERY GUIDE</small><h1>Search beyond keywords.</h1><p>Try a question, a topic or a few words you remember.</p><a href="/search?q=people+waiting+to+withdraw+money&mode=semantic">Try semantic search {{icon('arrow')}}</a></div><div class="art" aria-hidden="true"><i>▶</i></div></div>
+{% endif %}
+<div class="title"><h1>{{heading}}</h1><span>{{count}} videos</span>
+{% if page=='history' and count %}<form action="/activity/clear" method="post">{{token()}}<button>Clear history</button></form>{% endif %}</div>
+{% if page=='search' %}
+<form class="filters" method="get" action="/search"><input type="hidden" name="q" value="{{q}}"><input type="hidden" name="mode" value="{{mode}}">
+<select name="channel" aria-label="Channel"><option value="">All channels</option>{% for c in channels %}<option {{'selected' if c==channel}}>{{c}}</option>{% endfor %}</select>
+<select name="sort" aria-label="Sort results">{% for k,l in [('relevance','Relevance'),('views','Most viewed'),('published','Newest')] %}<option value="{{k}}" {{'selected' if k==sort}}>{{l}}</option>{% endfor %}</select><button>Apply</button></form>
+<p>{{mode|capitalize}} · {% if q %}Up to 60 closest matches. Sorting applies within this selection.{% else %}Channel archive{% endif %}</p>
+{% elif page=='home' %}<div class="topics">{% for t in ['Bengali music','Pokémon','Demonetisation','Interviews','Pathankot','Cricket'] %}<a href="/search?q={{t|urlencode}}">{{t}}</a>{% endfor %}</div>
+{% elif page=='personal' %}<p>Unopened titles similar to your interests, likes and saved videos.</p>{% endif %}
+<div class="grid">{% for r in rows %}{{ card(r) }}{% endfor %}</div>
+{% if not rows %}<div class="empty"><h2>{{'No matches in this catalogue' if page=='search' else 'Nothing here yet'}}</h2><p>{{'Try a different term or remove filters.' if page=='search' else 'Open or save a video to build your library.'}}</p><a href="/">Explore videos →</a></div>{% endif %}
+<div class="pages">{% if prev %}<a href="{{prev}}">← Previous</a>{% endif %}{% if nxt %}<a href="{{nxt}}">Next page →</a>{% endif %}</div>
+{% endif %}
+<footer>Independent catalogue demo · Playback and thumbnails provided by YouTube. Availability may change.</footer>
+</main></div></body></html>

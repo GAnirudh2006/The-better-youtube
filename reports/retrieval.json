@@ -1,0 +1,1775 @@
+{
+  "records": 550,
+  "unique": 549,
+  "duplicates": [
+    "-AxZCUrVGBM"
+  ],
+  "with_channel_id": 500,
+  "channel_ids": 72,
+  "channel_names": 83,
+  "version": "9366811603850b9fff66a2b0fca78bace1ea342c7b420912ebf847c0b2592755",
+  "edges": 8784,
+  "modes": {
+    "original": {
+      "n": 24,
+      "hits1": 13,
+      "hits5": 17,
+      "hits10": 18,
+      "MRR10": 0.6302,
+      "median_ms": 19.67,
+      "trials": [
+        {
+          "query": "Swapna Mukherjee singing Darza",
+          "target": "-0ziqk9cZRM",
+          "ids": [
+            "-0ziqk9cZRM",
+            "A4ooOhPEriM",
+            "2J7hJjrXRGA",
+            "6OlyZnIcx6k",
+            "7DPwZ-Qdhe8",
+            "7E0QX7qMc4A",
+            "8A51LQSNTq0",
+            "8ITPrNiLBFw",
+            "9Mr3nlw0aQY",
+            "a9Vsdd9DIZI"
+          ],
+          "rank": 1,
+          "ms": 25.2592
+        },
+        {
+          "query": "sad folk music by Ramkanai",
+          "target": "08cGWBKOeUU",
+          "ids": [
+            "08cGWBKOeUU",
+            "4INN9OoMxJM",
+            "8N_AQDZSwbo",
+            "7zdX5S5mjPc",
+            "9L-9JXgxfx4",
+            "2HM5HOjiQhk",
+            "8kshN98zyDI",
+            "AtUMG2uTKI4",
+            "296Gi_nnbho",
+            "7izt614wtgI"
+          ],
+          "rank": 1,
+          "ms": 34.1564
+        },
+        {
+          "query": "currency found on a railway journey in Bihar",
+          "target": "0dDQtA-Mltk",
+          "ids": [
+            "amDIqO9jHtY",
+            "50yuueCgWwg",
+            "bt_jOEJhOPM",
+            "1XC5hYeQaps",
+            "3VHKlRXfnjI",
+            "7p3-cOtM6qQ",
+            "9zMRc7AmiKQ",
+            "B13XNRLYgiY",
+            "2E7G7HedLD4",
+            "4ggXVMRFxqw"
+          ],
+          "rank": null,
+          "ms": 38.5136
+        },
+        {
+          "query": "bad loans at small companies after notes were withdrawn",
+          "target": "1_EG3dN3AhU",
+          "ids": [
+            "98E-WTozreM",
+            "1WDURXnP_2s",
+            "1o80Sd9DV6I",
+            "3dCD96xS6To",
+            "5G1Eu10IVp0",
+            "7p3-cOtM6qQ",
+            "ANe7--tOZi4",
+            "Bnjmfe1jou8",
+            "aHpNNDR-iMI",
+            "0UngeZZGLjE"
+          ],
+          "rank": null,
+          "ms": 32.5214
+        },
+        {
+          "query": "Mahalaya songs for Durga Puja",
+          "target": "2-XlRiWjHs0",
+          "ids": [
+            "2-XlRiWjHs0",
+            "6uWfG5GJCGM",
+            "2wbPHg6jFgI",
+            "c_FJNcc-YZs",
+            "6h2CU44dyFk",
+            "A4ooOhPEriM",
+            "-a4f3eRcQYQ",
+            "4T9UTLBxV2M",
+            "4cOlgj8hScc",
+            "-0ziqk9cZRM"
+          ],
+          "rank": 1,
+          "ms": 20.1768
+        },
+        {
+          "query": "funny takes on the currency ban",
+          "target": "2meP6nRAaEs",
+          "ids": [
+            "amDIqO9jHtY",
+            "AXgIcU7yRiw",
+            "atQGlzy2ySk",
+            "AMQA41lsk-s",
+            "aAadBxMwySc",
+            "3SwQc4E1fRc",
+            "4RXQgPYFy0g",
+            "B13XNRLYgiY",
+            "AGUqxatrpsM",
+            "_4WfTlxXAL0"
+          ],
+          "rank": null,
+          "ms": 20.7389
+        },
+        {
+          "query": "lawmaker talks to customers waiting at a Delhi SBI branch",
+          "target": "47K6a6weLLI",
+          "ids": [
+            "_56kX-8pdxg",
+            "5G1Eu10IVp0",
+            "9QJGOU_hq_M",
+            "A-QuWs88Kew",
+            "1VnyyL-tsjQ",
+            "9aFCWS83Xq4",
+            "BraxVrWpFXs",
+            "_Juhzocpzqo",
+            "-bcnDBO9tAk",
+            "2CYJyRPyOi4"
+          ],
+          "rank": null,
+          "ms": 30.8643
+        },
+        {
+          "query": "investigators from Pakistan meeting Indian NIA officials",
+          "target": "4Vg8jmFoyr8",
+          "ids": [
+            "4Vg8jmFoyr8",
+            "_kaZY0hgBFc",
+            "b3uG2U-kE9Q",
+            "1Rr5VRmlxSo",
+            "2aroUWSjFaA",
+            "5tTLftifLRU",
+            "5vGwhHcMHUQ",
+            "A4Nh01Pl6PE",
+            "brM0dnL8sB8",
+            "26VfmMtugd8"
+          ],
+          "rank": 1,
+          "ms": 37.8898
+        },
+        {
+          "query": "politician detained in Kolkata with guns and cash",
+          "target": "5x2LjjoCjyo",
+          "ids": [
+            "46JQY6Kv5k4",
+            "5x2LjjoCjyo",
+            "98E-WTozreM",
+            "0OC8pvC2cHs",
+            "2E7G7HedLD4",
+            "AzCge38EZMw",
+            "2xGcFW94Jzg",
+            "301jE12CNz4",
+            "30coTQkx4-A",
+            "A-XPRcXBqMo"
+          ],
+          "rank": 2,
+          "ms": 37.3949
+        },
+        {
+          "query": "Salwinder Singh polygraph",
+          "target": "6U0HZz9JbQ8",
+          "ids": [
+            "6U0HZz9JbQ8",
+            "a2rUHqAYozs",
+            "_kaZY0hgBFc",
+            "01yH4EsH6hI",
+            "1f18irP--O8",
+            "42kMGTgSHLI",
+            "9HiOFa2Xl8k",
+            "ANe7--tOZi4",
+            "ARNSh9eJofg",
+            "_4QaOc_u2c0"
+          ],
+          "rank": 1,
+          "ms": 15.1922
+        },
+        {
+          "query": "Rahul posing for photos while waiting to withdraw money",
+          "target": "7Pm9en0jjq8",
+          "ids": [
+            "azBgoFOxo1M",
+            "98E-WTozreM",
+            "9v39e-MAVsw",
+            "bT9SSmKHxnk",
+            "4DImH2wg-OY",
+            "5y_DfaKS55s",
+            "Ap-kaGdEAvc",
+            "_lWzjh3QYlM",
+            "1c4ZO7_wZqc",
+            "4sQf-wNG-ug"
+          ],
+          "rank": null,
+          "ms": 28.1373
+        },
+        {
+          "query": "enforcement directorate cash haul in Chandigarh",
+          "target": "8o9z-64pQEM",
+          "ids": [
+            "bN99nhVusoM",
+            "8o9z-64pQEM",
+            "2E7G7HedLD4",
+            "2xGcFW94Jzg",
+            "3unowxuMVLU",
+            "46JQY6Kv5k4",
+            "4YlQaYkIqwQ",
+            "8Lg2mXh2SUI",
+            "_DAxxt-_3fQ",
+            "a4pUwhFgBQU"
+          ],
+          "rank": 2,
+          "ms": 17.0341
+        },
+        {
+          "query": "tax searches across Maharashtra and Gujarat",
+          "target": "9KbesG9XAcc",
+          "ids": [
+            "9KbesG9XAcc",
+            "9OZdwG2EiGE",
+            "AzCge38EZMw",
+            "aAmbfWb7fpY",
+            "4NGtcHFRtaw",
+            "46JQY6Kv5k4",
+            "BdmdAylfppE",
+            "2xGcFW94Jzg",
+            "9v39e-MAVsw",
+            "bN99nhVusoM"
+          ],
+          "rank": 1,
+          "ms": 20.1119
+        },
+        {
+          "query": "first payday after the currency change",
+          "target": "A5JkUhgE2cc",
+          "ids": [
+            "3SwQc4E1fRc",
+            "A5JkUhgE2cc",
+            "9zMRc7AmiKQ",
+            "1OrBBsEx4x0",
+            "2WasZbkHh_s",
+            "4YlQaYkIqwQ",
+            "6Xp0b2gNxsI",
+            "bHBqT5N04RA",
+            "4RXQgPYFy0g",
+            "Bnjmfe1jou8"
+          ],
+          "rank": 2,
+          "ms": 18.3836
+        },
+        {
+          "query": "Sharalipi and Kazi Shuvo duet",
+          "target": "BbAbup2i9Oc",
+          "ids": [
+            "BbAbup2i9Oc",
+            "1Uwpjo3B9tI",
+            "470kIwPvXuQ",
+            "0EXyHsavqys",
+            "0OC8pvC2cHs",
+            "15aLXbB-GOQ",
+            "29X1GFso6y0",
+            "2meP6nRAaEs",
+            "3CKbVVuaHSM",
+            "3SwQc4E1fRc"
+          ],
+          "rank": 1,
+          "ms": 22.598
+        },
+        {
+          "query": "Pokemon Generations frozen world",
+          "target": "LwcKXvNaKQ0",
+          "ids": [
+            "LwcKXvNaKQ0",
+            "UOIPUi5k6MA",
+            "-3k371pib40",
+            "19T-UN3igrQ",
+            "7F4PiWYc1Rw",
+            "BDtTavGlPy4",
+            "FskTlUZyF_A",
+            "IBp1quVhbjo",
+            "KRkvy-8woX8",
+            "PRvEVpdr8x8"
+          ],
+          "rank": 1,
+          "ms": 12.4052
+        },
+        {
+          "query": "daughter born to the family of a fallen commando",
+          "target": "_4QaOc_u2c0",
+          "ids": [
+            "b0E5ybGb3U0",
+            "BraxVrWpFXs",
+            "a2rUHqAYozs",
+            "3hoVPstapEQ",
+            "8ITPrNiLBFw",
+            "9swLbKaRVM0",
+            "9zMRc7AmiKQ",
+            "_HQV_gCQnWU",
+            "2CYJyRPyOi4",
+            "3_ItHv9nkXI"
+          ],
+          "rank": null,
+          "ms": 19.229
+        },
+        {
+          "query": "prime minister wants feedback through a mobile poll",
+          "target": "aPFtA6yKpeU",
+          "ids": [
+            "01yH4EsH6hI",
+            "0vANeT930Bg",
+            "1Ob8Ox3ojlk",
+            "3y4s_0cw3oc",
+            "4NGtcHFRtaw",
+            "5G1Eu10IVp0",
+            "9OZdwG2EiGE",
+            "aPFtA6yKpeU",
+            "buq5F7Pf_dw",
+            "45hY7QY3OKo"
+          ],
+          "rank": 8,
+          "ms": 19.115
+        },
+        {
+          "query": "Alpana Banerjee songs for children",
+          "target": "bWh_NkeDbgo",
+          "ids": [
+            "BIn8bkwsFwQ",
+            "bWh_NkeDbgo",
+            "1Uwpjo3B9tI",
+            "8ITPrNiLBFw",
+            "1U_20qqA8ag",
+            "2J7hJjrXRGA",
+            "8vIV0HIvdRw",
+            "2wbPHg6jFgI",
+            "3ZKo575FzTc",
+            "3aLUn2qoA1Y"
+          ],
+          "rank": 2,
+          "ms": 14.3114
+        },
+        {
+          "query": "chit funds and Mamata Banerjee",
+          "target": "c4Pvp136Y1o",
+          "ids": [
+            "c4Pvp136Y1o",
+            "0G-lghbFUEs",
+            "4sQf-wNG-ug",
+            "1Uwpjo3B9tI",
+            "BIn8bkwsFwQ",
+            "0EXyHsavqys",
+            "0OC8pvC2cHs",
+            "15aLXbB-GOQ",
+            "2meP6nRAaEs",
+            "3CKbVVuaHSM"
+          ],
+          "rank": 1,
+          "ms": 14.2209
+        },
+        {
+          "query": "twilight wings finale sky",
+          "target": "3-144RjSRWI",
+          "ids": [
+            "3-144RjSRWI",
+            "CIxj6cUMm7M",
+            "P0cXpOnfX6I",
+            "ZOSoQxSHKKE",
+            "gfsT2uqJPOc",
+            "liZuy6ufYMs",
+            "rYDmL5VH-uk",
+            "rbtybA7xT2M",
+            "4cOlgj8hScc",
+            "7xS3-Q5eS3c"
+          ],
+          "rank": 1,
+          "ms": 11.8539
+        },
+        {
+          "query": "pokemon buddy third episode",
+          "target": "P0cXpOnfX6I",
+          "ids": [
+            "P0cXpOnfX6I",
+            "-3k371pib40",
+            "19T-UN3igrQ",
+            "3-144RjSRWI",
+            "7F4PiWYc1Rw",
+            "BDtTavGlPy4",
+            "CIxj6cUMm7M",
+            "FskTlUZyF_A",
+            "IBp1quVhbjo",
+            "KRkvy-8woX8"
+          ],
+          "rank": 1,
+          "ms": 11.0806
+        },
+        {
+          "query": "Modi interview Aap Ki Adalat 2014",
+          "target": "5RRIQvViQw0",
+          "ids": [
+            "5RRIQvViQw0",
+            "0vANeT930Bg",
+            "1Ob8Ox3ojlk",
+            "01TtMipQ-U8",
+            "AE1HbBQHm1o",
+            "b3uG2U-kE9Q",
+            "0UngeZZGLjE",
+            "4IuKHB7ncc8",
+            "5vGwhHcMHUQ",
+            "8ed-JG6-lyY"
+          ],
+          "rank": 1,
+          "ms": 17.3965
+        },
+        {
+          "query": "Imran bolte bolte cholte cholte",
+          "target": "296Gi_nnbho",
+          "ids": [
+            "296Gi_nnbho",
+            "7izt614wtgI",
+            "4qqEGxZ4fwU",
+            "1-GL0gcdBIA",
+            "2nUEnAtG-p0",
+            "77Ijj6exll4",
+            "7AFlJ8JcUFk"
+          ],
+          "rank": 1,
+          "ms": 9.3794
+        }
+      ]
+    },
+    "keyword": {
+      "n": 24,
+      "hits1": 15,
+      "hits5": 21,
+      "hits10": 22,
+      "MRR10": 0.7378,
+      "median_ms": 0.166,
+      "trials": [
+        {
+          "query": "Swapna Mukherjee singing Darza",
+          "target": "-0ziqk9cZRM",
+          "ids": [
+            "-0ziqk9cZRM",
+            "A4ooOhPEriM",
+            "1pgpXF1vKdI",
+            "0C3IVnlBig8",
+            "2J7hJjrXRGA",
+            "6OlyZnIcx6k",
+            "7DPwZ-Qdhe8",
+            "7E0QX7qMc4A",
+            "8A51LQSNTq0",
+            "8ITPrNiLBFw"
+          ],
+          "rank": 1,
+          "ms": 0.2757
+        },
+        {
+          "query": "sad folk music by Ramkanai",
+          "target": "08cGWBKOeUU",
+          "ids": [
+            "08cGWBKOeUU",
+            "4INN9OoMxJM",
+            "7zdX5S5mjPc",
+            "8kshN98zyDI",
+            "8LBaEC7yRBg",
+            "8N_AQDZSwbo",
+            "6PsxvPvNxyQ",
+            "7izt614wtgI",
+            "5zQ-xNp5dkY",
+            "AqnKtCxYprU"
+          ],
+          "rank": 1,
+          "ms": 0.1715
+        },
+        {
+          "query": "currency found on a railway journey in Bihar",
+          "target": "0dDQtA-Mltk",
+          "ids": [
+            "bt_jOEJhOPM",
+            "0dDQtA-Mltk",
+            "7luXLgg4qV0",
+            "3VHKlRXfnjI",
+            "A-QuWs88Kew",
+            "amDIqO9jHtY",
+            "2E7G7HedLD4",
+            "7p3-cOtM6qQ",
+            "8K0JsVnd9tk",
+            "atQGlzy2ySk"
+          ],
+          "rank": 2,
+          "ms": 0.3949
+        },
+        {
+          "query": "bad loans at small companies after notes were withdrawn",
+          "target": "1_EG3dN3AhU",
+          "ids": [
+            "0Z6xPPvcAIE",
+            "7gxsrrZNWKE",
+            "638_nIB6lbI",
+            "98E-WTozreM",
+            "5_B-DB0878w",
+            "7p3-cOtM6qQ",
+            "AFU6B-tRpHI",
+            "_DAxxt-_3fQ",
+            "3dCD96xS6To",
+            "1XC5hYeQaps"
+          ],
+          "rank": null,
+          "ms": 0.2117
+        },
+        {
+          "query": "Mahalaya songs for Durga Puja",
+          "target": "2-XlRiWjHs0",
+          "ids": [
+            "2-XlRiWjHs0",
+            "6uWfG5GJCGM",
+            "c_FJNcc-YZs",
+            "6h2CU44dyFk",
+            "A4ooOhPEriM",
+            "BdnlNcKjWC8",
+            "bENSOPfgDCA",
+            "-0ziqk9cZRM",
+            "-a4f3eRcQYQ",
+            "4T9UTLBxV2M"
+          ],
+          "rank": 1,
+          "ms": 0.1436
+        },
+        {
+          "query": "funny takes on the currency ban",
+          "target": "2meP6nRAaEs",
+          "ids": [
+            "amDIqO9jHtY",
+            "atQGlzy2ySk",
+            "AMQA41lsk-s",
+            "_4QaOc_u2c0",
+            "3SwQc4E1fRc",
+            "4RXQgPYFy0g",
+            "AGUqxatrpsM",
+            "94DHHIDTcnI",
+            "8QvKAOneEOQ",
+            "1XC5hYeQaps"
+          ],
+          "rank": null,
+          "ms": 0.2807
+        },
+        {
+          "query": "lawmaker talks to customers waiting at a Delhi SBI branch",
+          "target": "47K6a6weLLI",
+          "ids": [
+            "4YlQaYkIqwQ",
+            "8Lg2mXh2SUI",
+            "5xDE4YlgRMA",
+            "47K6a6weLLI",
+            "5evU8gN4yi8",
+            "_Juhzocpzqo",
+            "0LuCd1i13Cc",
+            "_56kX-8pdxg",
+            "2eDBoMdXaQM",
+            "3VHKlRXfnjI"
+          ],
+          "rank": 4,
+          "ms": 0.2145
+        },
+        {
+          "query": "investigators from Pakistan meeting Indian NIA officials",
+          "target": "4Vg8jmFoyr8",
+          "ids": [
+            "4Vg8jmFoyr8",
+            "_kaZY0hgBFc",
+            "2aroUWSjFaA",
+            "5vGwhHcMHUQ",
+            "54DX1FUdoZg",
+            "26VfmMtugd8",
+            "_WakZETpKo0",
+            "b3uG2U-kE9Q",
+            "Bx7q1a7Jkfc",
+            "A4Nh01Pl6PE"
+          ],
+          "rank": 1,
+          "ms": 0.1479
+        },
+        {
+          "query": "politician detained in Kolkata with guns and cash",
+          "target": "5x2LjjoCjyo",
+          "ids": [
+            "5x2LjjoCjyo",
+            "A-XPRcXBqMo",
+            "6iJwmEx2u5k",
+            "2E7G7HedLD4",
+            "2xGcFW94Jzg",
+            "bNTTGOrqmtE",
+            "8Lg2mXh2SUI",
+            "7Pm9en0jjq8",
+            "aRxi0DkD6n4",
+            "1gM59gkI2RE"
+          ],
+          "rank": 1,
+          "ms": 0.2357
+        },
+        {
+          "query": "Salwinder Singh polygraph",
+          "target": "6U0HZz9JbQ8",
+          "ids": [
+            "6U0HZz9JbQ8",
+            "a2rUHqAYozs",
+            "_kaZY0hgBFc",
+            "5eBpiZ5KCaI",
+            "4b1djXbg2_8",
+            "01yH4EsH6hI",
+            "1f18irP--O8",
+            "42kMGTgSHLI",
+            "9HiOFa2Xl8k",
+            "ANe7--tOZi4"
+          ],
+          "rank": 1,
+          "ms": 0.0803
+        },
+        {
+          "query": "Rahul posing for photos while waiting to withdraw money",
+          "target": "7Pm9en0jjq8",
+          "ids": [
+            "azBgoFOxo1M",
+            "98E-WTozreM",
+            "9v39e-MAVsw",
+            "Ap-kaGdEAvc",
+            "_lWzjh3QYlM",
+            "bT9SSmKHxnk",
+            "4DImH2wg-OY",
+            "7Pm9en0jjq8",
+            "1c4ZO7_wZqc",
+            "9Ft4lkhLqbM"
+          ],
+          "rank": 8,
+          "ms": 0.3129
+        },
+        {
+          "query": "enforcement directorate cash haul in Chandigarh",
+          "target": "8o9z-64pQEM",
+          "ids": [
+            "bN99nhVusoM",
+            "8o9z-64pQEM",
+            "9Clztzb7oNY",
+            "2E7G7HedLD4",
+            "2xGcFW94Jzg",
+            "8Lg2mXh2SUI",
+            "bNTTGOrqmtE",
+            "3JE2ByKuLGU",
+            "7Pm9en0jjq8",
+            "aRxi0DkD6n4"
+          ],
+          "rank": 2,
+          "ms": 0.1879
+        },
+        {
+          "query": "tax searches across Maharashtra and Gujarat",
+          "target": "9KbesG9XAcc",
+          "ids": [
+            "9KbesG9XAcc",
+            "9OZdwG2EiGE",
+            "aAmbfWb7fpY",
+            "4NGtcHFRtaw",
+            "AzCge38EZMw",
+            "3unowxuMVLU",
+            "a4pUwhFgBQU",
+            "2xGcFW94Jzg",
+            "9v39e-MAVsw",
+            "bN99nhVusoM"
+          ],
+          "rank": 1,
+          "ms": 0.1454
+        },
+        {
+          "query": "first payday after the currency change",
+          "target": "A5JkUhgE2cc",
+          "ids": [
+            "A5JkUhgE2cc",
+            "2WasZbkHh_s",
+            "bNTTGOrqmtE",
+            "3SwQc4E1fRc",
+            "aRxi0DkD6n4",
+            "4YlQaYkIqwQ",
+            "4h9wkye-dn8",
+            "9zMRc7AmiKQ",
+            "bsBj9kqa3k8",
+            "79fmPw01QoQ"
+          ],
+          "rank": 1,
+          "ms": 0.1684
+        },
+        {
+          "query": "Sharalipi and Kazi Shuvo duet",
+          "target": "BbAbup2i9Oc",
+          "ids": [
+            "BbAbup2i9Oc",
+            "470kIwPvXuQ",
+            "29X1GFso6y0",
+            "2-XlRiWjHs0",
+            "8ITPrNiLBFw",
+            "a9Vsdd9DIZI",
+            "9Mr3nlw0aQY",
+            "1Uwpjo3B9tI",
+            "6uWfG5GJCGM",
+            "7DPwZ-Qdhe8"
+          ],
+          "rank": 1,
+          "ms": 0.1245
+        },
+        {
+          "query": "Pokemon Generations frozen world",
+          "target": "LwcKXvNaKQ0",
+          "ids": [
+            "LwcKXvNaKQ0",
+            "UOIPUi5k6MA",
+            "-3k371pib40",
+            "19T-UN3igrQ",
+            "7F4PiWYc1Rw",
+            "BDtTavGlPy4",
+            "FskTlUZyF_A",
+            "IBp1quVhbjo",
+            "KRkvy-8woX8",
+            "PRvEVpdr8x8"
+          ],
+          "rank": 1,
+          "ms": 0.0826
+        },
+        {
+          "query": "daughter born to the family of a fallen commando",
+          "target": "_4QaOc_u2c0",
+          "ids": [
+            "1paFkHnm01M",
+            "b0E5ybGb3U0",
+            "_4QaOc_u2c0",
+            "_HQV_gCQnWU",
+            "AJYDvxDJW7k",
+            "4YlQaYkIqwQ",
+            "_lWzjh3QYlM",
+            "ASWxLvM_RNs",
+            "C3r1OZ0iED4",
+            "BraxVrWpFXs"
+          ],
+          "rank": 3,
+          "ms": 0.2762
+        },
+        {
+          "query": "prime minister wants feedback through a mobile poll",
+          "target": "aPFtA6yKpeU",
+          "ids": [
+            "6luW7edZ1Mw",
+            "aPFtA6yKpeU",
+            "9QJGOU_hq_M",
+            "5G1Eu10IVp0",
+            "AHVt8Tze0V4",
+            "01yH4EsH6hI",
+            "buq5F7Pf_dw",
+            "BsF4G_fvIDg",
+            "0vANeT930Bg",
+            "1Ob8Ox3ojlk"
+          ],
+          "rank": 2,
+          "ms": 0.1635
+        },
+        {
+          "query": "Alpana Banerjee songs for children",
+          "target": "bWh_NkeDbgo",
+          "ids": [
+            "BIn8bkwsFwQ",
+            "bWh_NkeDbgo",
+            "57WT1m5WEZc",
+            "1Uwpjo3B9tI",
+            "Bnjmfe1jou8",
+            "BdnlNcKjWC8",
+            "8ITPrNiLBFw",
+            "1U_20qqA8ag",
+            "8vIV0HIvdRw",
+            "2J7hJjrXRGA"
+          ],
+          "rank": 2,
+          "ms": 0.139
+        },
+        {
+          "query": "chit funds and Mamata Banerjee",
+          "target": "c4Pvp136Y1o",
+          "ids": [
+            "c4Pvp136Y1o",
+            "0G-lghbFUEs",
+            "4sQf-wNG-ug",
+            "1Uwpjo3B9tI",
+            "BIn8bkwsFwQ",
+            "bWh_NkeDbgo",
+            "2Pcin9xR19o",
+            "1U_20qqA8ag",
+            "8ITPrNiLBFw",
+            "8vIV0HIvdRw"
+          ],
+          "rank": 1,
+          "ms": 0.13
+        },
+        {
+          "query": "twilight wings finale sky",
+          "target": "3-144RjSRWI",
+          "ids": [
+            "3-144RjSRWI",
+            "CIxj6cUMm7M",
+            "P0cXpOnfX6I",
+            "ZOSoQxSHKKE",
+            "gfsT2uqJPOc",
+            "liZuy6ufYMs",
+            "rYDmL5VH-uk",
+            "rbtybA7xT2M",
+            "7xS3-Q5eS3c"
+          ],
+          "rank": 1,
+          "ms": 0.1329
+        },
+        {
+          "query": "pokemon buddy third episode",
+          "target": "P0cXpOnfX6I",
+          "ids": [
+            "P0cXpOnfX6I",
+            "-3k371pib40",
+            "19T-UN3igrQ",
+            "3-144RjSRWI",
+            "7F4PiWYc1Rw",
+            "BDtTavGlPy4",
+            "CIxj6cUMm7M",
+            "FskTlUZyF_A",
+            "IBp1quVhbjo",
+            "KRkvy-8woX8"
+          ],
+          "rank": 1,
+          "ms": 0.1486
+        },
+        {
+          "query": "Modi interview Aap Ki Adalat 2014",
+          "target": "5RRIQvViQw0",
+          "ids": [
+            "5RRIQvViQw0",
+            "0vANeT930Bg",
+            "1Ob8Ox3ojlk",
+            "01TtMipQ-U8",
+            "0UngeZZGLjE",
+            "1K7c7EVXCRM",
+            "3-WtDFhYRPM",
+            "5r7UB490L0M",
+            "_lVe-e6t4gI",
+            "BuecddErOwU"
+          ],
+          "rank": 1,
+          "ms": 0.2105
+        },
+        {
+          "query": "Imran bolte bolte cholte cholte",
+          "target": "296Gi_nnbho",
+          "ids": [
+            "296Gi_nnbho",
+            "7izt614wtgI",
+            "4qqEGxZ4fwU",
+            "77Ijj6exll4",
+            "2nUEnAtG-p0",
+            "1-GL0gcdBIA",
+            "7AFlJ8JcUFk"
+          ],
+          "rank": 1,
+          "ms": 0.0875
+        }
+      ]
+    },
+    "semantic": {
+      "n": 24,
+      "hits1": 18,
+      "hits5": 23,
+      "hits10": 23,
+      "MRR10": 0.8403,
+      "median_ms": 3.199,
+      "trials": [
+        {
+          "query": "Swapna Mukherjee singing Darza",
+          "target": "-0ziqk9cZRM",
+          "ids": [
+            "-0ziqk9cZRM",
+            "5eBpiZ5KCaI",
+            "2-XlRiWjHs0",
+            "0C3IVnlBig8",
+            "6OlyZnIcx6k",
+            "9Mr3nlw0aQY",
+            "6uWfG5GJCGM",
+            "7E0QX7qMc4A",
+            "BO-slBVcy1I",
+            "5r7UB490L0M"
+          ],
+          "rank": 1,
+          "ms": 5.2896
+        },
+        {
+          "query": "sad folk music by Ramkanai",
+          "target": "08cGWBKOeUU",
+          "ids": [
+            "08cGWBKOeUU",
+            "4INN9OoMxJM",
+            "7zdX5S5mjPc",
+            "c_FJNcc-YZs",
+            "bWh_NkeDbgo",
+            "5zQ-xNp5dkY",
+            "83Gxhfn_fMg",
+            "BIn8bkwsFwQ",
+            "_8X1sQbil9A",
+            "3ZKo575FzTc"
+          ],
+          "rank": 1,
+          "ms": 3.7677
+        },
+        {
+          "query": "currency found on a railway journey in Bihar",
+          "target": "0dDQtA-Mltk",
+          "ids": [
+            "0dDQtA-Mltk",
+            "_WakZETpKo0",
+            "bt_jOEJhOPM",
+            "8o9z-64pQEM",
+            "5x2LjjoCjyo",
+            "bnDhJbPMQuU",
+            "7p3-cOtM6qQ",
+            "aReYpXC7Bks",
+            "3VHKlRXfnjI",
+            "azBgoFOxo1M"
+          ],
+          "rank": 1,
+          "ms": 3.5697
+        },
+        {
+          "query": "bad loans at small companies after notes were withdrawn",
+          "target": "1_EG3dN3AhU",
+          "ids": [
+            "BA9jUYICgEI",
+            "8SfrmsbNSak",
+            "79fmPw01QoQ",
+            "Bj6RbRdXmBM",
+            "_DAxxt-_3fQ",
+            "25njIEB8zSc",
+            "0Z6xPPvcAIE",
+            "1o80Sd9DV6I",
+            "8Lg2mXh2SUI",
+            "94DHHIDTcnI"
+          ],
+          "rank": null,
+          "ms": 4.0881
+        },
+        {
+          "query": "Mahalaya songs for Durga Puja",
+          "target": "2-XlRiWjHs0",
+          "ids": [
+            "2-XlRiWjHs0",
+            "6uWfG5GJCGM",
+            "7E0QX7qMc4A",
+            "9Mr3nlw0aQY",
+            "2nUEnAtG-p0",
+            "6OlyZnIcx6k",
+            "4xPH8IMum3c",
+            "1K7c7EVXCRM",
+            "2BZhQ_pjaoA",
+            "4T9UTLBxV2M"
+          ],
+          "rank": 1,
+          "ms": 4.0076
+        },
+        {
+          "query": "funny takes on the currency ban",
+          "target": "2meP6nRAaEs",
+          "ids": [
+            "94DHHIDTcnI",
+            "atQGlzy2ySk",
+            "2meP6nRAaEs",
+            "bsBj9kqa3k8",
+            "8SfrmsbNSak",
+            "6dnq3-c-bxM",
+            "Bj6RbRdXmBM",
+            "0Z6xPPvcAIE",
+            "62l3zLTKXAU",
+            "AJYDvxDJW7k"
+          ],
+          "rank": 3,
+          "ms": 2.8878
+        },
+        {
+          "query": "lawmaker talks to customers waiting at a Delhi SBI branch",
+          "target": "47K6a6weLLI",
+          "ids": [
+            "47K6a6weLLI",
+            "6qzTH0RJVTI",
+            "6gytEPZb1bA",
+            "4YlQaYkIqwQ",
+            "7XA3fVGsVgg",
+            "5xDE4YlgRMA",
+            "2eDBoMdXaQM",
+            "4Vg8jmFoyr8",
+            "buq5F7Pf_dw",
+            "8Lg2mXh2SUI"
+          ],
+          "rank": 1,
+          "ms": 4.365
+        },
+        {
+          "query": "investigators from Pakistan meeting Indian NIA officials",
+          "target": "4Vg8jmFoyr8",
+          "ids": [
+            "2aroUWSjFaA",
+            "4Vg8jmFoyr8",
+            "_kaZY0hgBFc",
+            "8IIVuCX-EyQ",
+            "5vGwhHcMHUQ",
+            "A4Nh01Pl6PE",
+            "aFD295WgJ_A",
+            "_HY80lgSm0Q",
+            "brM0dnL8sB8",
+            "AFU6B-tRpHI"
+          ],
+          "rank": 2,
+          "ms": 2.639
+        },
+        {
+          "query": "politician detained in Kolkata with guns and cash",
+          "target": "5x2LjjoCjyo",
+          "ids": [
+            "5x2LjjoCjyo",
+            "3VHKlRXfnjI",
+            "3JE2ByKuLGU",
+            "AFU6B-tRpHI",
+            "0LuCd1i13Cc",
+            "2E7G7HedLD4",
+            "BgAl8do6yBI",
+            "4NGtcHFRtaw",
+            "01TtMipQ-U8",
+            "A1_zqXB8Szs"
+          ],
+          "rank": 1,
+          "ms": 3.243
+        },
+        {
+          "query": "Salwinder Singh polygraph",
+          "target": "6U0HZz9JbQ8",
+          "ids": [
+            "6U0HZz9JbQ8",
+            "a2rUHqAYozs",
+            "42kMGTgSHLI",
+            "4xRLPC7y9Rc",
+            "_kaZY0hgBFc",
+            "Bwo45lptjXM",
+            "_7Qdz_TpcE0",
+            "7pGRn0Awvzg",
+            "_HY80lgSm0Q",
+            "9HiOFa2Xl8k"
+          ],
+          "rank": 1,
+          "ms": 2.4025
+        },
+        {
+          "query": "Rahul posing for photos while waiting to withdraw money",
+          "target": "7Pm9en0jjq8",
+          "ids": [
+            "7Pm9en0jjq8",
+            "1c4ZO7_wZqc",
+            "azBgoFOxo1M",
+            "3JE2ByKuLGU",
+            "1MoFLij2ZyY",
+            "6qufOPyL03s",
+            "7XA3fVGsVgg",
+            "6gytEPZb1bA",
+            "_GoF3ulgas8",
+            "50wUDYNLVOQ"
+          ],
+          "rank": 1,
+          "ms": 3.7712
+        },
+        {
+          "query": "enforcement directorate cash haul in Chandigarh",
+          "target": "8o9z-64pQEM",
+          "ids": [
+            "8o9z-64pQEM",
+            "bN99nhVusoM",
+            "2E7G7HedLD4",
+            "2xGcFW94Jzg",
+            "9yDpVa2CMPs",
+            "4h9wkye-dn8",
+            "3VHKlRXfnjI",
+            "5x2LjjoCjyo",
+            "bt_jOEJhOPM",
+            "_CGF2wtYsPg"
+          ],
+          "rank": 1,
+          "ms": 2.7192
+        },
+        {
+          "query": "tax searches across Maharashtra and Gujarat",
+          "target": "9KbesG9XAcc",
+          "ids": [
+            "9v39e-MAVsw",
+            "bN99nhVusoM",
+            "9KbesG9XAcc",
+            "2xGcFW94Jzg",
+            "9OZdwG2EiGE",
+            "9yDpVa2CMPs",
+            "3unowxuMVLU",
+            "_AnMcavA-AU",
+            "4NGtcHFRtaw",
+            "bt_jOEJhOPM"
+          ],
+          "rank": 3,
+          "ms": 3.3204
+        },
+        {
+          "query": "first payday after the currency change",
+          "target": "A5JkUhgE2cc",
+          "ids": [
+            "2WasZbkHh_s",
+            "A5JkUhgE2cc",
+            "8ptIgo7Ik8M",
+            "bnDhJbPMQuU",
+            "aRxi0DkD6n4",
+            "aReYpXC7Bks",
+            "4kGJA53dsjQ",
+            "7ZdROKDAEhk",
+            "bsBj9kqa3k8",
+            "8K0JsVnd9tk"
+          ],
+          "rank": 2,
+          "ms": 2.5963
+        },
+        {
+          "query": "Sharalipi and Kazi Shuvo duet",
+          "target": "BbAbup2i9Oc",
+          "ids": [
+            "BbAbup2i9Oc",
+            "9L-9JXgxfx4",
+            "470kIwPvXuQ",
+            "2inwXIu-21I",
+            "1K4-TjULfYg",
+            "c_FJNcc-YZs",
+            "a8tiZRVa6ew",
+            "1Uwpjo3B9tI",
+            "1K7c7EVXCRM",
+            "AtUMG2uTKI4"
+          ],
+          "rank": 1,
+          "ms": 3.2374
+        },
+        {
+          "query": "Pokemon Generations frozen world",
+          "target": "LwcKXvNaKQ0",
+          "ids": [
+            "LwcKXvNaKQ0",
+            "UOIPUi5k6MA",
+            "19T-UN3igrQ",
+            "KRkvy-8woX8",
+            "rga9wUdKRk8",
+            "XPZuW10EvkU",
+            "S5SpyXCTyz4",
+            "PRvEVpdr8x8",
+            "PahRpFC5ihQ",
+            "q8YlPlN-eI8"
+          ],
+          "rank": 1,
+          "ms": 2.473
+        },
+        {
+          "query": "daughter born to the family of a fallen commando",
+          "target": "_4QaOc_u2c0",
+          "ids": [
+            "_4QaOc_u2c0",
+            "18CpE1Lrl8U",
+            "3KaHMd6v210",
+            "1paFkHnm01M",
+            "4VfSHxWXE3c",
+            "N2-HzUpMY7c",
+            "2ok-EjBJFww",
+            "5tTLftifLRU",
+            "c_ed04ldxmM",
+            "638_nIB6lbI"
+          ],
+          "rank": 1,
+          "ms": 3.3706
+        },
+        {
+          "query": "prime minister wants feedback through a mobile poll",
+          "target": "aPFtA6yKpeU",
+          "ids": [
+            "aPFtA6yKpeU",
+            "2oYYwUrCf9c",
+            "_LccM4gA2Fo",
+            "AGUqxatrpsM",
+            "0EXyHsavqys",
+            "6luW7edZ1Mw",
+            "28xP2PkJetM",
+            "52gARKnrLDA",
+            "1VnyyL-tsjQ",
+            "7XA3fVGsVgg"
+          ],
+          "rank": 1,
+          "ms": 3.1007
+        },
+        {
+          "query": "Alpana Banerjee songs for children",
+          "target": "bWh_NkeDbgo",
+          "ids": [
+            "BIn8bkwsFwQ",
+            "bWh_NkeDbgo",
+            "83Gxhfn_fMg",
+            "AF0pFBUt8DE",
+            "2-XlRiWjHs0",
+            "1K7c7EVXCRM",
+            "2wbPHg6jFgI",
+            "5Bl8-WT_13I",
+            "2J7hJjrXRGA",
+            "9kflB6GQZP4"
+          ],
+          "rank": 2,
+          "ms": 3.1608
+        },
+        {
+          "query": "chit funds and Mamata Banerjee",
+          "target": "c4Pvp136Y1o",
+          "ids": [
+            "c4Pvp136Y1o",
+            "0G-lghbFUEs",
+            "1Ob8Ox3ojlk",
+            "aRxi0DkD6n4",
+            "_WakZETpKo0",
+            "azBgoFOxo1M",
+            "-BRaMQO4EaY",
+            "1paFkHnm01M",
+            "BIn8bkwsFwQ",
+            "4sQf-wNG-ug"
+          ],
+          "rank": 1,
+          "ms": 2.7361
+        },
+        {
+          "query": "twilight wings finale sky",
+          "target": "3-144RjSRWI",
+          "ids": [
+            "3-144RjSRWI",
+            "CIxj6cUMm7M",
+            "liZuy6ufYMs",
+            "P0cXpOnfX6I",
+            "gfsT2uqJPOc",
+            "rbtybA7xT2M",
+            "rYDmL5VH-uk",
+            "ZOSoQxSHKKE",
+            "n-qLMis6ids",
+            "wU-TWKxDu2o"
+          ],
+          "rank": 1,
+          "ms": 2.236
+        },
+        {
+          "query": "pokemon buddy third episode",
+          "target": "P0cXpOnfX6I",
+          "ids": [
+            "P0cXpOnfX6I",
+            "S5SpyXCTyz4",
+            "hwq6shJVpDE",
+            "UOIPUi5k6MA",
+            "qgY9RYTO7Nw",
+            "Mds1-c2MGkI",
+            "KRkvy-8woX8",
+            "_-K-sVn8Iko",
+            "ktskEn5q7gg",
+            "XPZuW10EvkU"
+          ],
+          "rank": 1,
+          "ms": 2.0319
+        },
+        {
+          "query": "Modi interview Aap Ki Adalat 2014",
+          "target": "5RRIQvViQw0",
+          "ids": [
+            "5RRIQvViQw0",
+            "1Ob8Ox3ojlk",
+            "0vANeT930Bg",
+            "aPFtA6yKpeU",
+            "8ed-JG6-lyY",
+            "4IuKHB7ncc8",
+            "7XA3fVGsVgg",
+            "aQBQLfrUa5I",
+            "7lBpKM23Ye4",
+            "aQOKZIj09Js"
+          ],
+          "rank": 1,
+          "ms": 2.5061
+        },
+        {
+          "query": "Imran bolte bolte cholte cholte",
+          "target": "296Gi_nnbho",
+          "ids": [
+            "296Gi_nnbho",
+            "AqnKtCxYprU",
+            "AtUMG2uTKI4",
+            "64vvyOokAn4",
+            "4t1LyrLNGzI",
+            "AypEk_qEstA",
+            "83Gxhfn_fMg",
+            "7izt614wtgI",
+            "1K7c7EVXCRM",
+            "bVw-R7M-va0"
+          ],
+          "rank": 1,
+          "ms": 3.3439
+        }
+      ]
+    },
+    "hybrid": {
+      "n": 24,
+      "hits1": 20,
+      "hits5": 22,
+      "hits10": 22,
+      "MRR10": 0.875,
+      "median_ms": 2.928,
+      "trials": [
+        {
+          "query": "Swapna Mukherjee singing Darza",
+          "target": "-0ziqk9cZRM",
+          "ids": [
+            "-0ziqk9cZRM",
+            "0C3IVnlBig8",
+            "6OlyZnIcx6k",
+            "9Mr3nlw0aQY",
+            "A4ooOhPEriM",
+            "7E0QX7qMc4A",
+            "8ITPrNiLBFw",
+            "a9Vsdd9DIZI",
+            "2J7hJjrXRGA",
+            "bENSOPfgDCA"
+          ],
+          "rank": 1,
+          "ms": 2.4647
+        },
+        {
+          "query": "sad folk music by Ramkanai",
+          "target": "08cGWBKOeUU",
+          "ids": [
+            "08cGWBKOeUU",
+            "4INN9OoMxJM",
+            "7zdX5S5mjPc",
+            "5zQ-xNp5dkY",
+            "8kshN98zyDI",
+            "8LBaEC7yRBg",
+            "2HM5HOjiQhk",
+            "2nUEnAtG-p0",
+            "bWh_NkeDbgo",
+            "8N_AQDZSwbo"
+          ],
+          "rank": 1,
+          "ms": 2.6788
+        },
+        {
+          "query": "currency found on a railway journey in Bihar",
+          "target": "0dDQtA-Mltk",
+          "ids": [
+            "0dDQtA-Mltk",
+            "bt_jOEJhOPM",
+            "3VHKlRXfnjI",
+            "_WakZETpKo0",
+            "7p3-cOtM6qQ",
+            "A-QuWs88Kew",
+            "7luXLgg4qV0",
+            "2E7G7HedLD4",
+            "bnDhJbPMQuU",
+            "aReYpXC7Bks"
+          ],
+          "rank": 1,
+          "ms": 2.7671
+        },
+        {
+          "query": "bad loans at small companies after notes were withdrawn",
+          "target": "1_EG3dN3AhU",
+          "ids": [
+            "0Z6xPPvcAIE",
+            "_DAxxt-_3fQ",
+            "98E-WTozreM",
+            "BA9jUYICgEI",
+            "638_nIB6lbI",
+            "79fmPw01QoQ",
+            "8SfrmsbNSak",
+            "bqqZ_Yz5XJY",
+            "1o80Sd9DV6I",
+            "7p3-cOtM6qQ"
+          ],
+          "rank": null,
+          "ms": 2.9146
+        },
+        {
+          "query": "Mahalaya songs for Durga Puja",
+          "target": "2-XlRiWjHs0",
+          "ids": [
+            "2-XlRiWjHs0",
+            "6uWfG5GJCGM",
+            "c_FJNcc-YZs",
+            "7E0QX7qMc4A",
+            "9Mr3nlw0aQY",
+            "6OlyZnIcx6k",
+            "bENSOPfgDCA",
+            "4T9UTLBxV2M",
+            "4xPH8IMum3c",
+            "1K7c7EVXCRM"
+          ],
+          "rank": 1,
+          "ms": 2.7999
+        },
+        {
+          "query": "funny takes on the currency ban",
+          "target": "2meP6nRAaEs",
+          "ids": [
+            "atQGlzy2ySk",
+            "amDIqO9jHtY",
+            "94DHHIDTcnI",
+            "AMQA41lsk-s",
+            "3SwQc4E1fRc",
+            "8QvKAOneEOQ",
+            "bsBj9kqa3k8",
+            "4RXQgPYFy0g",
+            "0Z6xPPvcAIE",
+            "AGUqxatrpsM"
+          ],
+          "rank": null,
+          "ms": 3.4161
+        },
+        {
+          "query": "lawmaker talks to customers waiting at a Delhi SBI branch",
+          "target": "47K6a6weLLI",
+          "ids": [
+            "47K6a6weLLI",
+            "4YlQaYkIqwQ",
+            "8Lg2mXh2SUI",
+            "5xDE4YlgRMA",
+            "0LuCd1i13Cc",
+            "2eDBoMdXaQM",
+            "5evU8gN4yi8",
+            "_Juhzocpzqo",
+            "6gytEPZb1bA",
+            "3VHKlRXfnjI"
+          ],
+          "rank": 1,
+          "ms": 3.4
+        },
+        {
+          "query": "investigators from Pakistan meeting Indian NIA officials",
+          "target": "4Vg8jmFoyr8",
+          "ids": [
+            "4Vg8jmFoyr8",
+            "_kaZY0hgBFc",
+            "2aroUWSjFaA",
+            "5vGwhHcMHUQ",
+            "A4Nh01Pl6PE",
+            "b3uG2U-kE9Q",
+            "26VfmMtugd8",
+            "aFD295WgJ_A",
+            "brM0dnL8sB8",
+            "bhvKMug12Xw"
+          ],
+          "rank": 1,
+          "ms": 3.1488
+        },
+        {
+          "query": "politician detained in Kolkata with guns and cash",
+          "target": "5x2LjjoCjyo",
+          "ids": [
+            "5x2LjjoCjyo",
+            "3VHKlRXfnjI",
+            "3JE2ByKuLGU",
+            "2E7G7HedLD4",
+            "2xGcFW94Jzg",
+            "AzCge38EZMw",
+            "7Pm9en0jjq8",
+            "6iJwmEx2u5k",
+            "9v39e-MAVsw",
+            "BdmdAylfppE"
+          ],
+          "rank": 1,
+          "ms": 2.7214
+        },
+        {
+          "query": "Salwinder Singh polygraph",
+          "target": "6U0HZz9JbQ8",
+          "ids": [
+            "6U0HZz9JbQ8",
+            "a2rUHqAYozs",
+            "_kaZY0hgBFc",
+            "42kMGTgSHLI",
+            "5eBpiZ5KCaI",
+            "9HiOFa2Xl8k",
+            "_7Qdz_TpcE0",
+            "1f18irP--O8",
+            "14t3NcNWsYs",
+            "01TtMipQ-U8"
+          ],
+          "rank": 1,
+          "ms": 2.8822
+        },
+        {
+          "query": "Rahul posing for photos while waiting to withdraw money",
+          "target": "7Pm9en0jjq8",
+          "ids": [
+            "7Pm9en0jjq8",
+            "azBgoFOxo1M",
+            "1c4ZO7_wZqc",
+            "98E-WTozreM",
+            "_lWzjh3QYlM",
+            "6qufOPyL03s",
+            "7XA3fVGsVgg",
+            "9v39e-MAVsw",
+            "4DImH2wg-OY",
+            "9Ft4lkhLqbM"
+          ],
+          "rank": 1,
+          "ms": 3.1145
+        },
+        {
+          "query": "enforcement directorate cash haul in Chandigarh",
+          "target": "8o9z-64pQEM",
+          "ids": [
+            "bN99nhVusoM",
+            "8o9z-64pQEM",
+            "2E7G7HedLD4",
+            "2xGcFW94Jzg",
+            "9Clztzb7oNY",
+            "a3r4wXqGb6A",
+            "A-XPRcXBqMo",
+            "-BRaMQO4EaY",
+            "2Pcin9xR19o",
+            "-7LDQ4hyIrw"
+          ],
+          "rank": 2,
+          "ms": 3.0184
+        },
+        {
+          "query": "tax searches across Maharashtra and Gujarat",
+          "target": "9KbesG9XAcc",
+          "ids": [
+            "9KbesG9XAcc",
+            "9OZdwG2EiGE",
+            "9v39e-MAVsw",
+            "bN99nhVusoM",
+            "2xGcFW94Jzg",
+            "4NGtcHFRtaw",
+            "3unowxuMVLU",
+            "aAmbfWb7fpY",
+            "a4pUwhFgBQU",
+            "AzCge38EZMw"
+          ],
+          "rank": 1,
+          "ms": 2.763
+        },
+        {
+          "query": "first payday after the currency change",
+          "target": "A5JkUhgE2cc",
+          "ids": [
+            "A5JkUhgE2cc",
+            "2WasZbkHh_s",
+            "aRxi0DkD6n4",
+            "bsBj9kqa3k8",
+            "bnDhJbPMQuU",
+            "9zMRc7AmiKQ",
+            "aReYpXC7Bks",
+            "8K0JsVnd9tk",
+            "bNTTGOrqmtE",
+            "_WakZETpKo0"
+          ],
+          "rank": 1,
+          "ms": 3.2396
+        },
+        {
+          "query": "Sharalipi and Kazi Shuvo duet",
+          "target": "BbAbup2i9Oc",
+          "ids": [
+            "BbAbup2i9Oc",
+            "470kIwPvXuQ",
+            "29X1GFso6y0",
+            "2-XlRiWjHs0",
+            "1Uwpjo3B9tI",
+            "9L-9JXgxfx4",
+            "a9Vsdd9DIZI",
+            "9Mr3nlw0aQY",
+            "6uWfG5GJCGM",
+            "77Ijj6exll4"
+          ],
+          "rank": 1,
+          "ms": 3.2855
+        },
+        {
+          "query": "Pokemon Generations frozen world",
+          "target": "LwcKXvNaKQ0",
+          "ids": [
+            "LwcKXvNaKQ0",
+            "UOIPUi5k6MA",
+            "19T-UN3igrQ",
+            "KRkvy-8woX8",
+            "rga9wUdKRk8",
+            "XPZuW10EvkU",
+            "S5SpyXCTyz4",
+            "PRvEVpdr8x8",
+            "PahRpFC5ihQ",
+            "q8YlPlN-eI8"
+          ],
+          "rank": 1,
+          "ms": 3.0977
+        },
+        {
+          "query": "daughter born to the family of a fallen commando",
+          "target": "_4QaOc_u2c0",
+          "ids": [
+            "_4QaOc_u2c0",
+            "1paFkHnm01M",
+            "b0E5ybGb3U0",
+            "3KaHMd6v210",
+            "18CpE1Lrl8U",
+            "4VfSHxWXE3c",
+            "3_ItHv9nkXI",
+            "2yVUuQv1OsE",
+            "2ok-EjBJFww",
+            "5tTLftifLRU"
+          ],
+          "rank": 1,
+          "ms": 2.9645
+        },
+        {
+          "query": "prime minister wants feedback through a mobile poll",
+          "target": "aPFtA6yKpeU",
+          "ids": [
+            "aPFtA6yKpeU",
+            "6luW7edZ1Mw",
+            "01yH4EsH6hI",
+            "5G1Eu10IVp0",
+            "1Ob8Ox3ojlk",
+            "AHVt8Tze0V4",
+            "BsF4G_fvIDg",
+            "buq5F7Pf_dw",
+            "7pGRn0Awvzg",
+            "5xDE4YlgRMA"
+          ],
+          "rank": 1,
+          "ms": 2.9409
+        },
+        {
+          "query": "Alpana Banerjee songs for children",
+          "target": "bWh_NkeDbgo",
+          "ids": [
+            "BIn8bkwsFwQ",
+            "bWh_NkeDbgo",
+            "57WT1m5WEZc",
+            "1Uwpjo3B9tI",
+            "2J7hJjrXRGA",
+            "1U_20qqA8ag",
+            "2wbPHg6jFgI",
+            "9kflB6GQZP4",
+            "8vIV0HIvdRw",
+            "2-XlRiWjHs0"
+          ],
+          "rank": 2,
+          "ms": 2.5197
+        },
+        {
+          "query": "chit funds and Mamata Banerjee",
+          "target": "c4Pvp136Y1o",
+          "ids": [
+            "c4Pvp136Y1o",
+            "0G-lghbFUEs",
+            "4sQf-wNG-ug",
+            "BIn8bkwsFwQ",
+            "aRxi0DkD6n4",
+            "1Ob8Ox3ojlk",
+            "1Uwpjo3B9tI",
+            "1paFkHnm01M",
+            "_WakZETpKo0",
+            "bWh_NkeDbgo"
+          ],
+          "rank": 1,
+          "ms": 2.8697
+        },
+        {
+          "query": "twilight wings finale sky",
+          "target": "3-144RjSRWI",
+          "ids": [
+            "3-144RjSRWI",
+            "CIxj6cUMm7M",
+            "liZuy6ufYMs",
+            "P0cXpOnfX6I",
+            "gfsT2uqJPOc",
+            "rbtybA7xT2M",
+            "rYDmL5VH-uk",
+            "ZOSoQxSHKKE",
+            "n-qLMis6ids",
+            "wU-TWKxDu2o"
+          ],
+          "rank": 1,
+          "ms": 2.5351
+        },
+        {
+          "query": "pokemon buddy third episode",
+          "target": "P0cXpOnfX6I",
+          "ids": [
+            "P0cXpOnfX6I",
+            "S5SpyXCTyz4",
+            "hwq6shJVpDE",
+            "UOIPUi5k6MA",
+            "qgY9RYTO7Nw",
+            "Mds1-c2MGkI",
+            "KRkvy-8woX8",
+            "_-K-sVn8Iko",
+            "ktskEn5q7gg",
+            "XPZuW10EvkU"
+          ],
+          "rank": 1,
+          "ms": 2.4123
+        },
+        {
+          "query": "Modi interview Aap Ki Adalat 2014",
+          "target": "5RRIQvViQw0",
+          "ids": [
+            "5RRIQvViQw0",
+            "0vANeT930Bg",
+            "1Ob8Ox3ojlk",
+            "01TtMipQ-U8",
+            "8ed-JG6-lyY",
+            "4IuKHB7ncc8",
+            "aPFtA6yKpeU",
+            "1K7c7EVXCRM",
+            "5r7UB490L0M",
+            "7XA3fVGsVgg"
+          ],
+          "rank": 1,
+          "ms": 3.1116
+        },
+        {
+          "query": "Imran bolte bolte cholte cholte",
+          "target": "296Gi_nnbho",
+          "ids": [
+            "296Gi_nnbho",
+            "7izt614wtgI",
+            "AqnKtCxYprU",
+            "4qqEGxZ4fwU",
+            "AtUMG2uTKI4",
+            "64vvyOokAn4",
+            "2nUEnAtG-p0",
+            "77Ijj6exll4",
+            "4t1LyrLNGzI",
+            "AypEk_qEstA"
+          ],
+          "rank": 1,
+          "ms": 3.421
+        }
+      ]
+    }
+  }
+}

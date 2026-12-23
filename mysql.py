@@ -1,10 +1,25 @@
 import pymysql
 from datetime import datetime
+import config
 # from neo import User
 
-connection = pymysql.connect(host='localhost',user='root',password='root@1234',db='VIDEOS',charset='utf8mb4',cursorclass=pymysql.cursors.DictCursor);
+connection = pymysql.connect(
+    host=config.mysql_host,
+    user=config.mysql_user,
+    password=config.mysql_pass,
+    db=config.mysql_name,
+    charset='utf8mb4',
+    cursorclass=pymysql.cursors.DictCursor,
+)
+
+def _ensure_connection():
+	if not connection.open:
+		connection.connect()
+	else:
+		connection.ping(reconnect=True)
 
 def verify_user(username,password):
+	_ensure_connection()
 	c = connection.cursor()
 	sql = "SELECT `username`, `password` FROM `users` WHERE `username`=%s"
 	c.execute(sql, (username,))
@@ -18,11 +33,11 @@ def verify_user(username,password):
 		return 2
 
 def create_user(username,password):
-	c = connection.cursor()
 	valid = verify_user(username,password)
 	if valid == 0:
 		return 0
 	if valid == 2:
+		c = connection.cursor()
 		sql = "INSERT INTO `users` (`username`, `password`) VALUES (%s,%s)"
 		c.execute(sql, (username,password))
 		connection.commit()
@@ -60,7 +75,14 @@ def clicked(user_id, video_id, search_query, video_rank):
 
 def refresh_trending_videos():
     # For simplicity, let's assume trending videos are the ones with the highest click counts for now
-    db = pymysql.connect("localhost", "root", "pass", "VIDEOS")
+    db = pymysql.connect(
+        host=config.mysql_host,
+        user=config.mysql_user,
+        password=config.mysql_pass,
+        db=config.mysql_name,
+        charset='utf8mb4',
+        cursorclass=pymysql.cursors.Cursor,
+    )
     cursor = db.cursor()
 
     # Query to get trending videos (assuming higher clicks mean trending)

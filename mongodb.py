@@ -6,7 +6,6 @@ import numpy as np
 from bson.json_util import dumps
 from bson.son import SON
 import requests
-hf_token = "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"
 embedding_url = "https://api-inference.huggingface.co/pipeline/feature-extraction/sentence-transformers/all-MiniLM-L6-v2"
 
 class MongoDB:
@@ -26,9 +25,16 @@ class MongoDB:
                 # Load the data from the JSON file
                 data = json.load(f)
 
-                # Insert the data into the MongoDB database
-                self.db.test.insert_one(data)
-                print(f'Inserted {file} to the database')
+                video_id = data.get("videoInfo", {}).get("id")
+                if not video_id:
+                    raise ValueError(f"{file} is missing videoInfo.id")
+
+                self.db.test.update_one(
+                    {"videoInfo.id": video_id},
+                    {"$set": data},
+                    upsert=True,
+                )
+                print(f'Imported {file} to the database')
 
 def generate_embedding(text: str, hf_token: str) -> list[float]:
     response = requests.post(

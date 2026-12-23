@@ -1,17 +1,20 @@
 from flask import Flask, render_template
+import config
 from mongodb import MongoDB, generate_embedding
 import numpy as np
+import re
+import unicodedata
 from flask import request,redirect,session
 from mysql import verify_user,create_user, clicked
 from neo import User, get_ordered_related_videos
 
-hf_token = "insert token here"
 embedding_url = "https://api-inference.huggingface.co/pipeline/feature-extraction/sentence-transformers/all-MiniLM-L6-v2"
 
 app = Flask(__name__)
-app.secret_key = 'any random string'
+app.secret_key = config.flask_secret_key
 mongo = MongoDB()
 db = mongo.db
+VIDEO_RESULT_LIMIT = 30
 
 
 def get_top_k(scores: np.ndarray, k: int) -> np.ndarray:
@@ -19,28 +22,38 @@ def get_top_k(scores: np.ndarray, k: int) -> np.ndarray:
     return idx[np.argsort(scores[idx])][::-1]
 
 
-def rank(embeddings, query: str, k: int, hf_token: str) -> list[str]:
-    if k > len(embeddings):
-        raise ValueError("k must be less than the number of videos")
-    video_ids = [curr_dict["_id"] for curr_dict in embeddings]
+def _search_terms(text: str) -> set[str]:
+    normalized = unicodedata.normalize("NFKD", text.casefold())
+    without_accents = "".join(char for char in normalized if not unicodedata.combining(char))
+    return set(re.findall(r"\w+", without_accents))
 
-    # Separate the embeddings and video IDs
-    video_ids, embeddings = zip(*[(video['_id'], video['title_embedding_hf']) for video in embeddings])
 
-    embeddings = [np.array(i).reshape(1, -1) for i in embeddings]
+def _matches_term(query_term: str, content_terms: set[str]) -> bool:
+    return any(term.startswith(query_term) for term in content_terms)
 
-    query_embedding = generate_embedding(query, hf_token)
-    embeddings = np.concatenate(embeddings, axis=0)
 
-    dots = np.dot(query_embedding, embeddings.T)
-    emb_norm = np.linalg.norm(embeddings, axis=1).reshape(1, -1)
-    query_norm = np.linalg.norm(query_embedding)
-    scores = np.divide(dots, (emb_norm * query_norm)).reshape(-1)
-    top_k_idx = get_top_k(scores, k)
-    list_ix=[video_ids[i] for i in top_k_idx]
-    query = {"_id": {"$in": list_ix}}
-    # Return the top k video IDs instead of the indices
-    return list(db.test.find(query))
+def rank(videos: list[dict], query: str, k: int) -> list[dict]:
+    query_terms = _search_terms(query)
+    if not query_terms or k <= 0:
+        return []
+
+    scored_videos = []
+    for video in videos:
+        snippet = video.get("videoInfo", {}).get("snippet", {})
+        title_terms = _search_terms(snippet.get("title", ""))
+        description_terms = _search_terms(snippet.get("description", ""))
+        tags = snippet.get("tags", [])
+        tag_terms = _search_terms(" ".join(tag for tag in tags if isinstance(tag, str)))
+        score = (
+            4 * sum(_matches_term(term, title_terms) for term in query_terms)
+            + 2 * sum(_matches_term(term, tag_terms) for term in query_terms)
+            + sum(_matches_term(term, description_terms) for term in query_terms)
+        )
+        if score:
+            scored_videos.append((score, video))
+
+    scored_videos.sort(key=lambda result: result[0], reverse=True)
+    return [video for _, video in scored_videos[:k]]
 
 def rank_with_(embeddings, query: str, k: int, hf_token: str) -> list[str]:
     if k > len(embeddings):
@@ -66,6 +79,10 @@ def rank_with_(embeddings, query: str, k: int, hf_token: str) -> list[str]:
 
 @app.route('/')
 def default():
+    if 'username' in session:
+        videos = list(db.test.find().sort('_id', -1).limit(VIDEO_RESULT_LIMIT))
+        search_results = list(zip(videos, range(1, len(videos) + 1)))
+        return render_template('index.html', search_results=search_results, search_query='')
     return render_template("login.html")
 
 @app.route('/login', methods = ['POST', 'GET'])
@@ -82,7 +99,7 @@ def login():
              return redirect("/")
         else:
             session['username'] = username
-            return render_template('index.html')
+            return redirect("/")
     else:
         return render_template('login.html', result = [])
 
@@ -98,7 +115,7 @@ def register():
             session['username'] = username
             user= User(username)
             user.register()
-        return redirect("/")
+            return redirect("/")
 
 @app.route('/search', methods=['POST'])
 def search():
@@ -106,8 +123,8 @@ def search():
         search_query = request.form['search_query']
 
         # Call your MongoDB search function
-        embeddings=list(db.test.find({}, {"title_embedding_hf": 1,"_id":1}))
-        results = rank(embeddings, search_query, 7, hf_token)
+        videos = list(db.test.find())
+        results = rank(videos, search_query, VIDEO_RESULT_LIMIT)
         results=list(zip(results,range(1,len(results)+1)))
         return render_template('index.html', search_results=results, search_query=search_query)
 

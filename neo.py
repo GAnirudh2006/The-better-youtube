@@ -3,7 +3,7 @@ from py2neo import Graph, Node, Relationship
 import numpy as np
 from mysql import get_clicks
 
-graph = Graph("bolt://localhost:7687", auth=(config.neo4j_user, config.neo4j_pass))
+graph = Graph(config.neo4j_uri, auth=(config.neo4j_user, config.neo4j_pass))
 
 
 class User:
@@ -267,7 +267,6 @@ def get_related_videos(video_id):
 def get_ordered_related_videos(user_id,video_id):
     # Get related videos from Neo4j
     related_videos = get_related_videos(video_id)
-    print(related_videos[0]['related'].get('videoId'))
     related_videos = [(video['related'].get('videoId'),get_clicks(user_id,video['related'].get('videoId'))) for video in related_videos]
     # Order videos by clicks
     ordered_videos = sorted(related_videos, key=lambda x: x[1], reverse=True)

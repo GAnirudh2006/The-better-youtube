@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Better YouTube</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    {% set results = search_results|default([], true) %}
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="The Better YouTube home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M9 6.8v10.4L17 12 9 6.8Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span>The Better YouTube</span>
+        </a>
+        <form class="header-search" action="/search" method="post" role="search">
+          <label class="sr-only" for="search-query">Search videos</label>
+          <input
+            id="search-query"
+            type="text"
+            name="search_query"
+            placeholder="Search videos, channels, or topics"
+            value="{{ search_query|default('', true) }}"
+            autocomplete="off"
+          />
+          <button class="search-button" type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.8" />
+              <path d="m15.5 15.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="video-card" aria-labelledby="video-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Watch</p>
+            <h2 id="video-heading">Video details</h2>
+          </div>
+        </div>
+        {% if video_details %}
+          {% set video = video_details.videoInfo %}
+          <div class="player-frame">
+            <iframe
+              src="https://www.youtube.com/embed/{{ video.id }}"
+              title="{{ video.snippet.title|default('YouTube video', true) }}"
+              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <h1 class="video-title">{{ video.snippet.title }}</h1>
+          <div class="video-meta">
+            {% if video.snippet.channelTitle is defined %}
+              <span class="meta-badge">{{ video.snippet.channelTitle }}</span>
+            {% endif %}
+            {% if video.statistics is defined and video.statistics.viewCount is defined %}
+              <span class="meta-badge">{{ video.statistics.viewCount }} views</span>
+            {% endif %}
+          </div>
+          <p class="video-description">{{ video.snippet.description|default('No description available.', true) }}</p>
+        {% else %}
+          <div class="empty-state">
+            <span class="empty-state-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect x="5" y="9" width="38" height="30" rx="8" stroke="currentColor" stroke-width="2" />
+                <path d="m21 17 11 7-11 7V17Z" fill="currentColor" />
+              </svg>
+            </span>
+            <h3>Pick something to watch</h3>
+            <p>Choose a video from the list, or search for a topic you like.</p>
+          </div>
+        {% endif %}
+      </section>
+
+      <aside class="results-panel" aria-labelledby="results-heading">
+        <div class="section-heading results-heading">
+          <div>
+            <p class="eyebrow">{% if search_query %}Search{% else %}Discover{% endif %}</p>
+            <h2 id="results-heading">{% if search_query %}Results{% else %}Videos{% endif %}</h2>
+          </div>
+          <span class="result-count">{{ results|length }}</span>
+        </div>
+
+        {% if results %}
+          <div class="results-list">
+            {% for result, rank in results %}
+              {% set thumbnail = result.videoInfo.snippet.thumbnails.default.url|default('', true) %}
+              <article class="video-result">
+                <a
+                  class="result-link"
+                  href="{{ url_for('video_page', video_id=result.videoInfo.id, rank=rank, search_query=search_query|default('', true)) }}"
+                  aria-label="Watch {{ result.videoInfo.snippet.title }}"
+                >
+                  <span class="thumbnail-frame">
+                    {% if thumbnail %}
+                      <img
+                        src="{{ thumbnail }}"
+                        alt=""
+                        loading="lazy"
+                        onerror="this.hidden=true; this.nextElementSibling.hidden=false"
+                      />
+                    {% endif %}
+                    <span class="thumbnail-fallback" {% if thumbnail %}hidden{% endif %} aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M9 6.8v10.4L17 12 9 6.8Z" fill="currentColor" />
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="result-copy">
+                    <span class="result-title">{{ result.videoInfo.snippet.title }}</span>
+                    <span class="result-channel">{{ result.videoInfo.snippet.channelTitle|default('YouTube video', true) }}</span>
+                  </span>
+                </a>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="no-results">
+            <p>No videos matched your search.</p>
+            <span>Try a different title, channel, or topic.</span>
+          </div>
+        {% endif %}
+      </aside>
+    </main>
+  </body>
+</html>
